@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="TransDiff: Diffusion-Based Method for Manipulating Transparent
+        Objects Using a Single RGB-D Image">
+  <meta name="keywords" content="depth, estimation, monocular, scene, reconstruction">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image:src" content="http://marigoldmonodepth.github.io/images/marigold_logo_square.jpg">
+  <meta name="twitter:title" content="Marigold Depth">
+  <meta name="twitter:description" content="TransDiff: Diffusion-Based Method for Manipulating Transparent Objects Using a Single RGB-D Image">
+  <meta name="twitter:creator" content="@AntonObukhov1">
+
+  <title>TransDiff: Diffusion-Based Method for Manipulating Transparent
+    Objects Using a Single RGB-D Image</title>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-1FWSVCGZTG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-1FWSVCGZTG');
+  </script>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/bulma.min.css">
+  <link rel="stylesheet" href="./css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./css/twentytwenty.css">
+  <link rel="stylesheet" href="./css/index.css">
+  <link rel="icon" href="./images/favicon.svg">
+
+  <script src="./js/jquery-3.2.1.min.js"></script>
+  <script src="./js/jquery.event.move.js"></script>
+  <script src="./js/jquery.twentytwenty.js"></script>
+  <script src="./js/bulma-carousel.min.js"></script>
+  <script src="./js/bulma-slider.min.js"></script>
+  <script src="./js/fontawesome.all.min.js"></script>
+
+  <!--MathJax-->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-2 publication-title">TransDiff: Diffusion-Based Method for Manipulating Transparent
+    Objects Using a Single RGB-D Image</h1>
+          <h3 class="title has-text-centered">ICRA 2025</h3>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://wang-haoxiao.github.io/" target="_blank" rel="noopener noreferrer">
+                Haoxiao Wang<sup>1*</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="" target="_blank" rel="noopener noreferrer">
+                Kaichen Zhou<sup>1*</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="" target="_blank" rel="noopener noreferrer">
+                Binrui Gu<sup>1</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="" target="_blank" rel="noopener noreferrer">
+                Zhiyuan Feng<sup>2</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://lhmd.top/" target="_blank" rel="noopener noreferrer">
+                Weijie Wang<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="" target="_blank" rel="noopener noreferrer">
+                Peilin Sun<sup>3</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="" target="_blank" rel="noopener noreferrer">
+                Yicheng Xiao<sup>4</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="" target="_blank" rel="noopener noreferrer">
+                Jianhua Zhang<sup>1</sup></a>,
+            </span>
+            <span class="author-block">
+              <a href="https://zsdonghao.github.io/" target="_blank" rel="noopener noreferrer">
+                Hao Dong<sup>1✝</sup></a>,
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1 </sup> Peking Univerisity</span>   
+            <span class="author-block"><sup>2 </sup> Tsinghua Univerisity</span>
+            <span class="author-block"><sup>3 </sup> Zhejiang Univerisity</span>
+            <span class="author-block"><sup>4 </sup> Southeast Univerisity</span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>* </sup>equal contributions</span>   
+            <span class="author-block"><sup>✝ </sup>corresponding author  </span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper link. -->
+              <span class="link-block">
+                <a href="" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf" style="color: orangered"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Code Link. -->
+              <span class="link-block">
+                <a href="" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>
+                    Code
+                  </span>
+                  <!-- <img
+                          src="https://img.shields.io/github/stars/prs-eth/marigold?style=for-the-badge&label=&color=333333&labelColor=333333" alt="GitHub stars"
+                          style="margin-top: 3px;"
+                  > -->
+                  <!-- <span>
+                    stars
+                  </span> -->
+                </a>
+              </span>
+              <!-- Hugging Face Space -->
+              <!-- <span class="link-block">
+                <a href="https://huggingface.co/spaces/prs-eth/marigold" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      &#129303;
+                  </span>
+                  <span>Interactive Demo</span>
+                </a>
+              </span> -->
+              <!-- Hugging Face (diffusers). -->
+              <!-- <span class="link-block">
+                <a href="https://huggingface.co/docs/diffusers/using-diffusers/marigold_usage" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon" style="background-color: white; border-radius: 50%;">
+                      🧨
+                  </span>
+                  <span>&nbsp;Diffusers Tutorial</span>
+                </a>
+              </span> -->
+              <!-- Colab Link. -->
+              <!-- <span class="link-block">
+                <a href="https://colab.research.google.com/drive/12G8reD13DdpMie5ZQlaFNo2WCGeNUH-u?usp=sharing" target="_blank" rel="noopener noreferrer"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                    <img src="images/colab.svg">
+                  </span>
+                  <span>&nbsp;Google Colab</span>
+                </a>
+              </span> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <img id="teaser" width="100%" src="./images/teaser1.png" alt="Teaser image demonstrating TransDiff depth estimation."/>
+      <h2 class="subtitle has-text-centered">
+        <!-- <span class="methodname">Marigold</span> is the new state-of-the-art depth estimator for images in the wild. -->
+      </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section pt-0">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Overview</h2>
+        <div class="content has-text-justified">
+          <p>
+            We present <span class="methodname">TransDiff</span>, a diffusion-based method for 
+            depth estimation of transparent objects. By leveraging RGB cues like edges and normals, 
+            our model gradually refines depth through a denoising process. Despite the challenges of reflection and refraction, TransDiff achieves accurate, material-agnostic depth maps and outperforms existing methods on both synthetic and real-world datasets.
+          </p>
+
+          <p>
+            The gallery below presents sample images from the ClearGrasp and TransCG datasets. 
+            Use the slider and gestures to explore the depth estimation results.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+  </div>
+</section>
+
+
+<section class="section pt-0 pb-4">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Gallery</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero is-light is-small mt-4">
+  <div class="hero-body">
+    <div class="container">
+      <div id="results-carousel-horizontal" class="carousel results-carousel">
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000005-transparent-rgb-img.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000005-transparent-rgb-img-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000007-transparent-rgb-img.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000007-transparent-rgb-img-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000008-rgb.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000008-rgb-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000015-rgb.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000015-rgb-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000016-rgb.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000016-rgb-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000027-rgb.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000027-rgb-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000032-transparent-rgb-img.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000032-transparent-rgb-img-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000089-transparent-rgb-img.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000089-transparent-rgb-img-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000167-transparent-rgb-img.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000167-transparent-rgb-img-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000172-transparent-rgb-img.jpg">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/000000172-transparent-rgb-img-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/rgb1.png">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/rgb1-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/rgb1_51.png">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/rgb1_51-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+        <div class="twoitem">
+          <div class="twentytwenty-container twentytwenty-container-top">
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/rgb1_60.png">
+            </div>
+            <div class="cmpcontent">
+              <img src="./images/dataset_sample/rgb1_60-visualize-depth.png">
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section> 
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">How it works</h2>
+        <div class="content has-text-justified">
+          <p>
+            Given RGB-D image, TransDiff first predicts the mask, the boundary and the surface normal of transparent objects. Global optimization will then generate a depth map of the initial refinement, combined with an RGB image, and conduct feature fusion to integrate the features from both the RGB image and the initially refined depth map to create a combined feature representation. The Refined Visual Conditioned Denoising 
+            Block (RVCDB) iteratively refines the depth map through a denoising process guided by the fused visual conditions. 
+            The denoising process incorporates both the diffusion process and the guidance provided by the refined visual conditions, progressively improving the depth map's quality.
+          </p>
+
+          <img id="method_pipeline" width="100%" src="./images/pipeline-2.png" alt="TransDiff Pipeline"/>
+
+        </div>
+      </div>
+    </div>
+    <!--/ Method. -->
+  </div>
+</section>
+
+
+<script>
+  $(window).on('load', function() {
+    bulmaCarousel.attach('#results-carousel-horizontal', {
+      slidesToScroll: 1,
+      slidesToShow: 3,
+      loop: true,
+      autoplay: true,
+    });
+
+    bulmaCarousel.attach('#results-carousel-vertical', {
+      slidesToScroll: 1,
+      slidesToShow: 5,
+      loop: true,
+      autoplay: true,
+    });
+
+    bulmaCarousel.attach('#results-carousel-testimonials', {
+      slidesToScroll: 1,
+      slidesToShow: 3,
+      loop: true,
+      autoplay: true,
+      breakpoints: [
+        {
+          changePoint: 50 + 260 * 2,
+          slidesToShow: 1,
+          slidesToScroll: 1,
+          loop: true,
+          autoplay: true,
+        },
+        {
+          changePoint: 50 + 260 * 3,
+          slidesToShow: 2,
+          slidesToScroll: 1,
+          loop: true,
+          autoplay: true,
+        },
+        {
+          changePoint: 50 + 260 * 4,
+          slidesToShow: 3,
+          slidesToScroll: 1,
+          loop: true,
+          autoplay: true,
+        }
+      ],
+    });
+
+    $(".twentytwenty-container-top").twentytwenty({
+      before_label: 'Input',
+      after_label: 'Ours',
+      default_offset_pct: 0.75,
+    });
+
+    $(".twentytwenty-container-bottom").twentytwenty({
+      before_label: 'LeRes',
+      after_label: 'Ours',
+      default_offset_pct: 0.5,
+    });
+
+    $('.results-carousel').css({
+      'max-height': '2000px',
+      'visibility': 'visible'
+    });
+  });
+</script>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">Citation</h2>
+    <pre class="selectable"><code>
+      @article{wang2025transdiff,
+        title={TransDiff: Diffusion-Based Method for Manipulating Transparent Objects Using a Single RGB-D Image},
+        author={Wang, Haoxiao and Zhou, Kaichen and Gu, Binrui and Feng, Zhiyuan and Wang, Weijie and Sun, Peilin and Xiao, Yicheng and Zhang, Jianhua and Dong, Hao},
+        journal={arXiv preprint arXiv:2503.12779},
+        year={2025}
+      }
+    </code></pre>
+  </div>
+</section>
+
+<footer class="footer pt-4 pb-0">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            Website template based on
+            <a href="https://github.com/nerfies/nerfies.github.io">
+              Nerfies
+            </a>
+            and licensed under
+            <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">
+              CC-BY-SA-4.0
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
